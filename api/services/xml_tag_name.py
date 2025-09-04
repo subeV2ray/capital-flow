@@ -3,6 +3,8 @@ from datetime import datetime
 
 from flask import current_app
 
+from api.config.mongo import get_database
+
 
 # 根据名称来获取XML元素及其子元素
 def xml_to_dict(element):
@@ -57,6 +59,7 @@ def main(tag_name):
     """
        从MongoDB获取数据并处理
        """
+    global root, xml_dict
     try:
         # 从Flask应用上下文中获取MongoDB连接
         db = current_app.mongo_db
@@ -111,14 +114,13 @@ def main(tag_name):
 
 # 插入数据到MongoDB的示例
 def insert_xml_data_to_mongo():
-    from api.config import get_database
     import xml.etree.ElementTree as ET
 
     db = get_database()
     collection = db['xml_data']
 
     # 解析XML文件
-    tree = ET.parse('/doc/info_total.xml')
+    tree = ET.parse('/Users/sube/PycharmProjects/capital-flow/doc/product.xml')
     root = tree.getroot()
 
     # 转换为字典
@@ -133,7 +135,6 @@ def insert_xml_data_to_mongo():
 
     collection.insert_one(document)
 
-#
 # if __name__ == '__main__':
 #     insert_xml_data_to_mongo()
 # if __name__ == '__main__':

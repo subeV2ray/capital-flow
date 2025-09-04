@@ -7,13 +7,13 @@ from api.controllers.get_xml_tag_info import get_xml_tag_info_bp
 from api.controllers.get_xml_tag_list import get_xml_tag_list_bp
 from api.urls import register_blueprint
 
-# 创建一个Flask应用实例
-app = Flask(__name__)
-
-register_blueprint(app)
-
 
 def create_app():
+
+    # 创建一个Flask应用实例
+    app = Flask(__name__)
+
+    register_blueprint(app)
 
     # 配置跨域支持
     CORS(app)
@@ -27,13 +27,14 @@ def create_app():
         app.mongo_db = get_database()
         print("MongoDB初始化成功")
     except Exception as e:
-        print(f"MongoDB初始化失败: {e}")
         app.mongo_db = None
+        raise e
 
     return app
 
 
 # 确保只有在直接运行此脚本时才启动应用
 if __name__ == '__main__':
+    print("启动应用...")
     # 启动应用，并开启调试模式以便查看错误
-    app.run(debug=True)
+    create_app()

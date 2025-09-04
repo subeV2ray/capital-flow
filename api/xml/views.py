@@ -1,7 +1,8 @@
 from flask import jsonify
 
 from api.coreT import HTTPMethodView
-from api.services.xml_list import main
+from api.services.xml_tag_name import main as tag_info
+from api.services.xml_list import main as tag_list
 
 
 class XmlTagTree(HTTPMethodView):
@@ -11,7 +12,8 @@ class XmlTagTree(HTTPMethodView):
         self.attrs = attrs or {}
 
     def tag_tree(self):
-        return jsonify(main(self.tag))  # 返回Flask响应
+        return tag_info(self.tag)  # 返回Flask响应
+        # return jsonify(tag_list(self.tag))  # 返回Flask响应
 
     def save_xml(self, path):
         pass
